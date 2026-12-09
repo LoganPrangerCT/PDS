@@ -1,0 +1,127 @@
+:root {
+  color-scheme: light;
+  --ink: #202124; --ink-2: #5f6368; --ink-3: #80868b; --line: #e8eaed; --line-2: #dadce0; --surface: #f8f9fa;
+  --blue: #1a73e8; --blue-hover: #1967d2; --blue-press: #185abc; --blue-tint: #e8f0fe;
+  --red: #d93025; --red-ink: #b3261e; --red-tint: #fce8e6;
+  --amber: #f9ab00; --amber-edge: #ea8600; --amber-ink: #8c4a00; --amber-tint: #fef7e0;
+  --green: #1e8e3e; --green-ink: #137333; --green-tint: #e6f4ea;
+  --grey: #9aa0a6; --grey-tint: #f1f3f4;
+  font: 13px/1.45 "Google Sans Text", "Google Sans", Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink); background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+* {box-sizing: border-box;}
+[hidden] {display: none !important;}
+body {width: 320px; max-height: 540px; overflow-x: hidden; overflow-y: auto; margin: 0; background: #fff;}
+main {padding: 16px 16px 12px;}
+button, input {font: inherit; color: inherit;}
+button {cursor: pointer;}
+button:disabled {cursor: default;}
+:focus-visible {outline: 2px solid var(--blue); outline-offset: 2px;}
+
+.topline {display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;}
+.brand {display: flex; align-items: center; gap: 10px; min-width: 0;}
+.logo {display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px;
+  background: linear-gradient(160deg, #4285f4 0%, #1a73e8 55%, #1765cc 100%);
+  box-shadow: 0 1px 2px rgba(26, 115, 232, .35), inset 0 1px 0 rgba(255, 255, 255, .18);}
+.logo svg {width: 20px; height: 20px; display: block;}
+.logo-shield {fill: #fff; fill-opacity: .2; stroke: #fff; stroke-width: 1.7; stroke-linejoin: round;}
+.logo-check {fill: none; stroke: #fff; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round;}
+.brand-text {display: flex; flex-direction: column; min-width: 0;}
+.name {font-size: 14px; font-weight: 600; letter-spacing: .005em; line-height: 1.25; color: var(--ink);}
+.state {display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 1px;}
+#phase {font-weight: 500; font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.dot {position: relative; width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 2.5px var(--green-tint);}
+body[data-state="busy"] .dot {background: var(--blue); box-shadow: 0 0 0 2.5px var(--blue-tint); animation: pulse 1.4s ease-in-out infinite;}
+body[data-state="error"] .dot {background: var(--red); box-shadow: 0 0 0 2.5px var(--red-tint);}
+body:not([data-state]) .dot {background: var(--grey); box-shadow: 0 0 0 2.5px var(--grey-tint);}
+@keyframes pulse {50% {box-shadow: 0 0 0 4px rgba(26, 115, 232, .12);}}
+@media (prefers-reduced-motion: reduce) {body[data-state="busy"] .dot {animation: none;}}
+
+.limit {display: flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 12px; color: var(--ink-2);}
+#limit {width: 54px; height: 30px; padding: 0 4px 0 10px; border: 1px solid var(--line-2); border-radius: 8px;
+  background: #fff; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; transition: border-color .12s, box-shadow .12s;}
+#limit:hover:not(:disabled) {border-color: #bdc1c6;}
+#limit:focus {outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26, 115, 232, .16);}
+#limit:disabled {background: var(--surface); color: var(--ink-3);}
+
+.buttons {display: flex; gap: 8px;}
+#scan {display: flex; justify-content: center; align-items: center; gap: 8px; flex: 1; height: 40px; padding: 0 16px;
+  border: 0; border-radius: 20px; background: var(--blue); color: #fff; font-weight: 600; font-size: 13.5px; letter-spacing: .01em;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, .3), 0 1px 3px 1px rgba(60, 64, 67, .15); transition: background-color .15s, box-shadow .15s;}
+#scan svg {width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;}
+#scan:hover:not(:disabled) {background: var(--blue-hover); box-shadow: 0 1px 3px rgba(60, 64, 67, .3), 0 4px 8px 3px rgba(60, 64, 67, .15);}
+#scan:active:not(:disabled) {background: var(--blue-press);}
+#scan:disabled {background: var(--blue-tint); color: #5f8fd8; box-shadow: none;}
+#stop {height: 40px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 20px; background: #fff; color: var(--red-ink); font-weight: 600; transition: background-color .15s;}
+#stop:hover:not(:disabled) {background: #fdf3f2;}
+#stop:disabled {color: var(--ink-3);}
+
+#status {margin: 12px 0 0; padding: 9px 12px; border-radius: 10px; background: var(--surface); font-size: 12px; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere;}
+body[data-state="error"] #status {background: var(--red-tint); color: var(--red-ink);}
+
+progress {display: block; width: 100%; height: 4px; border: 0; margin: 14px 0 0; border-radius: 4px; overflow: hidden; accent-color: var(--blue); background: var(--blue-tint);}
+progress::-webkit-progress-bar {background: var(--blue-tint); border-radius: 4px;}
+progress::-webkit-progress-value {background: var(--blue); border-radius: 4px; transition: width .3s ease;}
+
+#summary {display: flex; align-items: center; margin-top: 16px; padding: 0 2px 8px; border-bottom: 1px solid var(--line);
+  color: var(--ink-2); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: .01em;}
+#results {list-style: none; padding: 0; margin: 6px -6px 0; max-height: 250px; overflow-y: auto; overflow-x: hidden;}
+#results li {margin: 2px 0; border-radius: 10px; overflow-wrap: anywhere; transition: background-color .12s;}
+#results li:hover, #results li:has(details[open]) {background: var(--surface);}
+#results details > summary {display: flex; gap: 10px; align-items: center; padding: 8px 8px 8px 6px; list-style: none; cursor: pointer; border-radius: 10px;}
+#results details > summary::-webkit-details-marker {display: none;}
+#results details > summary::after {content: ""; flex-shrink: 0; width: 6px; height: 6px; margin: 0 4px 0 auto;
+  border-right: 1.6px solid var(--ink-3); border-bottom: 1.6px solid var(--ink-3); transform: rotate(-45deg); transition: transform .15s;}
+#results details[open] > summary::after {transform: rotate(45deg) translate(-2px, -1px);}
+
+.result-icon {display: grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0; border-radius: 9px; background: var(--grey-tint);}
+li[data-verdict="phishing"] .result-icon, li[data-action="warn"] .result-icon {background: var(--red-tint);}
+li[data-verdict="spam"] .result-icon, li[data-action="review"] .result-icon {background: var(--amber-tint);}
+li[data-verdict="safe"] .result-icon, li[data-action="allow"] .result-icon {background: var(--green-tint);}
+.result-icon svg {width: 18px; height: 18px; display: block; overflow: visible;}
+
+.shape {fill: var(--grey); stroke: var(--grey); stroke-width: 1.5; stroke-linejoin: round;}
+.glyph {fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round;}
+.glyph.dot-glyph {fill: #fff; stroke: none;}
+li[data-verdict="phishing"] .shape {fill: var(--red); stroke: var(--red);}
+li[data-verdict="spam"] .shape {fill: var(--amber); stroke: var(--amber-edge);}
+li[data-verdict="spam"] .glyph {stroke: #3c2300;} li[data-verdict="spam"] .glyph.dot-glyph {fill: #3c2300;}
+li[data-verdict="safe"] .shape {fill: var(--green); stroke: var(--green);}
+
+.result-text {flex: 1; min-width: 0;}
+.result-text strong {display: block; font-size: 13px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.result-text small {display: block; margin-top: 1px; font-size: 11.5px; font-weight: 500; color: var(--ink-3);}
+li[data-verdict="phishing"] .result-text small {color: var(--red-ink);}
+li[data-verdict="spam"] .result-text small {color: var(--amber-ink);}
+
+.reason {margin: 0 10px 0 46px; padding: 0 0 4px; color: var(--ink-2); font-size: 12px; line-height: 1.55;}
+#results a {display: inline-flex; align-items: center; gap: 4px; margin: 4px 0 10px 46px; color: var(--blue); font-size: 12px; font-weight: 500; text-decoration: none;}
+#results a::after {content: "↗"; font-size: 11px;}
+#results a:hover {text-decoration: underline;}
+
+footer {display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 14px;}
+.toggle {display: flex; align-items: center; gap: 9px; position: relative; cursor: pointer; font-size: 12.5px; color: var(--ink);}
+.toggle input {position: absolute; left: 0; opacity: 0; width: 32px; height: 18px; margin: 0; cursor: pointer;}
+.switch {width: 32px; height: 18px; flex-shrink: 0; background: #bdc1c6; border-radius: 9px; position: relative; transition: background-color .15s; pointer-events: none;}
+.switch::after {content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, .3); transition: transform .15s ease;}
+.toggle input:checked + .switch {background: var(--blue);}
+.toggle input:checked + .switch::after {transform: translateX(14px);}
+.toggle input:focus-visible + .switch {outline: 2px solid var(--blue); outline-offset: 2px;}
+.legend {display: inline-flex; align-items: center; gap: 6px;}
+.legend-item {position: relative; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; cursor: help; transition: background-color .12s;}
+.legend-item:hover, .legend-item:focus-visible {background: rgba(60, 64, 67, .08); outline: none;}
+.legend-item svg {width: 16px; height: 16px; display: block; fill: none; stroke-linecap: round; stroke-linejoin: round;}
+.legend-item[data-verdict="phishing"] .shape {fill: var(--red); stroke: var(--red);}
+.legend-item[data-verdict="spam"] .shape {fill: var(--amber); stroke: var(--amber-edge);}
+.legend-item[data-verdict="spam"] .glyph {stroke: #3c2300;} .legend-item[data-verdict="spam"] .glyph.dot-glyph {fill: #3c2300;}
+.legend-item[data-verdict="safe"] .shape {fill: var(--green); stroke: var(--green);}
+.legend-item::after {
+  content: attr(data-tip); position: absolute; right: 0; bottom: calc(100% + 6px);
+  padding: 4px 8px; border-radius: 6px; background: #202124; color: #fff;
+  font-size: 11px; font-weight: 500; white-space: nowrap; pointer-events: none;
+  opacity: 0; transform: translateY(2px); transition: opacity .12s ease, transform .12s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+.legend-item:hover::after, .legend-item:focus-visible::after {opacity: 1; transform: translateY(0);}

@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Capstone Email Caution",
+  "version": "0.5.1",
+  "description": "Manual local inbox scans with Gmail row and open-email result symbols and click-to-view reasons.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Scan inbox",
+    "default_popup": "settings.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "gmail-adapter.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlVe+NlvWyGz2dwzYQkRjyB4922tGNnTH4nUxMeFziUXodnCcwxywQw7ZcF6p3wGo66X7JWlKQPjWF4b6GLEgKhxNzSEwQ4krrQ6NGIjM/jLxFKAtLw7I6uyyqQGZvvIuT6UMJOOgOUTFIrzSuWMLKXabaWmV+QrS8h6zpLpTtueEAK0oB5XHiMpT5+KQKlTFrOadKerN8uT+mcx91OPS2iqO9wRMSwiBLtXEuyzdiJzBaUqvH3F5ztgdnu0ESHtZbou0zG13vyOEuoK0xuC1bh+9EKosf97aihZgVxcVJ12+FSCnzWPKDgsWP3IFFDv0BwLDJtgWeeUqOc5QBuX+rwIDAQAB"
+}

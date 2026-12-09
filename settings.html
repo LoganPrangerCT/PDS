@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Scan inbox</title><link rel="stylesheet" href="settings.css"></head>
+<body>
+<main>
+  <div class="topline">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="logo-shield" d="M12 2.6 19.6 5.4v5.9c0 4.6-3.1 8.4-7.6 10.1-4.5-1.7-7.6-5.5-7.6-10.1V5.4Z"/><path class="logo-check" d="m8.6 12.1 2.4 2.4 4.4-4.6"/></svg></span>
+      <div class="brand-text"><span class="name">Inbox Scanner</span><div class="state" aria-live="polite"><span class="dot" aria-hidden="true"></span><strong id="phase">Connecting</strong></div></div>
+    </div>
+    <label class="limit"><span>Unread</span><input id="limit" type="number" min="1" max="50" value="25" aria-label="Unread emails to scan"></label>
+  </div>
+  <div class="buttons"><button id="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg><span>Scan inbox</span></button><button id="stop" hidden disabled>Stop</button></div>
+  <p id="status" role="status" hidden></p>
+  <progress id="progress" max="1" value="0" aria-label="Scan progress" hidden></progress>
+  <div id="summary" hidden></div>
+  <ol id="results" aria-label="Emails needing attention"></ol>
+  <footer>
+    <label class="toggle"><input type="checkbox" id="enabled"><span class="switch" aria-hidden="true"></span><span>Email warnings</span></label>
+    <div class="legend" aria-label="Verdict icon guide">
+      <span class="legend-item" data-verdict="phishing" data-tip="Confident phishing" title="Confident phishing" tabindex="0" aria-label="Red octagon: Confident phishing"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="shape" d="M8.3 2.8h7.4L21.2 8.3v7.4l-5.5 5.5H8.3L2.8 15.7V8.3Z"/><path class="glyph" d="M12 7.5v5.3"/><circle class="glyph dot-glyph" cx="12" cy="16.3" r="1.25"/></svg></span>
+      <span class="legend-item" data-verdict="spam" data-tip="Possible phishing" title="Possible phishing" tabindex="0" aria-label="Yellow triangle: Possible phishing"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="shape" d="M12 2.4 22.4 20.4H1.6Z"/><path class="glyph" d="M12 9v5.2"/><circle class="glyph dot-glyph" cx="12" cy="17.2" r="1.2"/></svg></span>
+      <span class="legend-item" data-verdict="safe" data-tip="Safe" title="Safe" tabindex="0" aria-label="Green checkmark: Safe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="shape" cx="12" cy="12" r="9.2"/><path class="glyph" d="m8.1 12.4 2.6 2.6 5.2-5.4"/></svg></span>
+    </div>
+  </footer>
+</main><script src="settings.js"></script></body></html>
